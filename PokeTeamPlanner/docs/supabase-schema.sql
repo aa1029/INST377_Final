@@ -20,3 +20,6 @@ create index if not exists team_pokemon_team_id_idx on public.team_pokemon(team_
 
 alter table public.teams enable row level security;
 alter table public.team_pokemon enable row level security;
+
+grant usage on schema public to service_role;
+grant all privileges on table public.teams, public.team_pokemon to service_role;
